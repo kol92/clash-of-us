@@ -1733,7 +1733,7 @@ const SEASONS = [
       { coins: 200 }, { packs: 3 }, { shiny: 1 }, { coins: 250 }, { goldPick: true },
     ] },
   // 2026-11-01 19:00: a Peaches and Cream megjelenésével indul (Tomi, 2026-10-26) – december 1-ig
-  { id: 's3', name: '2. szezon · Éjfél után', start: new Date(SET_RELEASE.pc), end: new Date(2026, 11, 1, 0, 0),
+  { id: 's3', name: '2. szezon · Éjfél után', start: new Date(SET_RELEASE.pc), end: new Date(2099, 0, 1), open: true, rkEnd: new Date(2026, 11, 1, 0, 0),   /* 2026-12-01 (Tomi): eredetileg 12-01-ig – „szünet-szezon”, újranyitva korlátlan ideig; a ranked ettől független (rkEnd) */
     tiers: [
       { pc: 1 }, { coins: 50 }, { packs: 1 }, { coins: 75 }, { pc: 1 },
       { coins: 100 }, { shiny: 1 }, { pc: 2 }, { coins: 100 }, { card: 'a_lambo_v' },   /* 10. szint: mozgó Flaming Lamborghini (2 példány) */
@@ -1826,7 +1826,7 @@ function renderPassBadge() {
   const P = ensurePass(Store.p), lv = passLevel(P.xp), c = passClaimable(Store.p);
   b.textContent = `${Math.min(lv, s.tiers.length)}. szint`; b.classList.toggle('hot', c > 0);
   const days = Math.ceil((s.end - new Date()) / 86400000);
-  if (sm) sm.textContent = c > 0 ? `${c} átvehető jutalom!` : `${s.name.split(' · ')[0]} · még ${days} nap`;
+  if (sm) sm.textContent = c > 0 ? `${c} átvehető jutalom!` : `${s.name.split(' · ')[0]} · ${s.open ? 'nyitva, amíg az új szezon nem jön' : `még ${days} nap`}`;
 }
 function showPassReveal(got) {
   if (got.coinsInstead) { toast(`+${got.coinsInstead} coin`); return; }
@@ -1915,7 +1915,7 @@ function renderPass() {
   const extraReady = Math.max(0, lv - max - (P.extra || 0));
   body.innerHTML = `
     <div class="sp-head orn">
-      <div class="sp-title"><b>${S1.name}</b><small>${s ? `Még ${days} nap · ingyenes, mindenkinek` : 'A szezon véget ért'}</small></div>
+      <div class="sp-title"><b>${S1.name}</b><small>${s ? `${s.open ? 'Nyitva, amíg az új szezon nem jön' : `Még ${days} nap`} · ingyenes, mindenkinek` : 'A szezon véget ért'}</small></div>
       <div class="sp-level"><span class="sp-num">${Math.min(lv, max)}</span><small>/ ${max}. szint</small></div>
       <div class="q-bar sp-bar"><i style="width:${done && !s ? 100 : inLv / PASS_XP.perLevel * 100}%"></i><span>${inLv} / ${PASS_XP.perLevel} XP${done ? ' · ráadás' : ''}</span></div>
       ${c > 0 ? `<button class="btn primary sp-all" id="passAll">Mind átveszem (${c})</button>` : ''}
@@ -3436,7 +3436,7 @@ const crownOk = c => !!c && CROWN_K.includes(c.k) && Date.now() < (c.until || 0)
 const myCrown = () => { const c = Store.p && Store.p.crown; return crownOk(c) ? c.k : null; };
 const crownHTML = (k, cls = '') => k && CROWN_K.includes(k) ? `<i class="crown cr-${k}${cls ? ' ' + cls : ''}" role="img" aria-label="${CROWN_NAME[k]} korona – ranked top 3" title="Ranked szezon ${CROWN_K.indexOf(k) + 1}. helyezett"></i>` : '';
 function rkSeason() { const now = new Date(), r = RK_SEASONS.find(x => now >= x.start && now < x.end); if (r) return { id: r.id, end: r.end, name: r.name };
-  const s = curSeason(); if (s) return { id: s.id, end: s.end, name: s.name }; const d = new Date(); return { id: `m${d.getFullYear()}-${d.getMonth() + 1}`, end: new Date(d.getFullYear(), d.getMonth() + 1, 1), name: `${d.getFullYear()}. ${d.getMonth() + 1}. havi szezon` }; }
+  const s = curSeason(); if (s && new Date() < (s.rkEnd || s.end)) return { id: s.id, end: s.end, name: s.name }; const d = new Date(); return { id: `m${d.getFullYear()}-${d.getMonth() + 1}`, end: new Date(d.getFullYear(), d.getMonth() + 1, 1), name: `${d.getFullYear()}. ${d.getMonth() + 1}. havi szezon` }; }
 function rkFresh(season) { return { season, t: 0, st: 0, streak: 0, shield: false, lp: 0, best: 0, w: 0, l: 0, games: 0 }; }
 // a profil rangja; szezonváltáskor jutalom + újrakezdés
 function ensureRank(p) {

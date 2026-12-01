@@ -985,3 +985,8 @@ Hősképesség-ötletek a táblázatban (még nem zöldek, nincsenek beépítve)
 ## Bence szülinapja (2026-11-13, Tomi)
 - Mozgó hős-portré **„Bence, a szülinapos”** (`p_bence_bday`, Tomi videója, 600×800, `passOnly`). Aki 2026-11-13-án (budapesti idő, 0:00–24:00) belép, megkapja, Bencén rögtön ez lesz, és felugrik egy „🎂 Boldog szülinapot, Bence! 🎉” ablak a mozgó portréval (`BDAY`, `bdayCheck`, profilonként egyszer: `p.gifts` `bday-bence-2026`). Utána nem szerezhető meg.
 
+## Season Pass újranyitva – „szünet-szezon” (2026-12-01, Tomi)
+- A „2. szezon · Éjfél után” (`s3`) 12-01 0:00-kor lezárult, de még nincs új szezon, ezért **korlátlan ideig újranyitva** (`end: 2099`, `open: true`): a még át nem vett szintek átvehetők, és tovább lehet gyűjteni az XP-t. Felirat: „Nyitva, amíg az új szezon nem jön”. A haladás megmaradt (a lezárás alatt a profilok nem váltottak szezont).
+- A ranked ettől független: az `s3` csak 12-01-ig volt ranked-szezon (`rkEnd`), utána a naptári hónap (m2026-12) megy, amíg nincs új `RK_SEASONS` bejegyzés.
+- Új szezon felvételekor: az `s3` `end`-jét az új szezon kezdetére kell állítani (az `open` törölhető) – a régi átvétlen jutalmak akkor maguktól jóváíródnak.
+
